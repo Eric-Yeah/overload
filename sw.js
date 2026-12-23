@@ -27,7 +27,7 @@ self.addEventListener('notificationclick', e => {
   e.waitUntil((async () => {
     const list = await self.clients.matchAll({type: 'window', includeUncontrolled: true});
     for (const c of list) {
-      if ('focus' in c) { try { c.postMessage({ovlNotify: k}); } catch (x) {} return c.focus(); }
+      if (c.url.startsWith(self.registration.scope) && 'focus' in c) { try { c.postMessage({ovlNotify: k}); } catch (x) {} return c.focus(); }
     }
     return self.clients.openWindow('./?n=' + encodeURIComponent(k));
   })());
